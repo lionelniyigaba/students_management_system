@@ -1,5 +1,5 @@
-CREATE DATABASE IF NOT EXISTS students_management;
-USE students_management;
+CREATE DATABASE IF NOT EXISTS SMSD;
+USE SMSD;
 
 CREATE TABLE IF NOT EXISTS students (
     id INT AUTO_INCREMENT PRIMARY KEY,
@@ -9,3 +9,12 @@ CREATE TABLE IF NOT EXISTS students (
     student_marks DECIMAL(5,2) NOT NULL,
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
+
+CREATE TABLE IF NOT EXISTS users (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    username VARCHAR(50) UNIQUE NOT NULL,
+    password_hash VARCHAR(255) NOT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+-- Default user is seeded by the server on startup using bcrypt

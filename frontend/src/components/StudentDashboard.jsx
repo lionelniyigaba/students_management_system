@@ -1,6 +1,6 @@
 import { useState, useMemo } from 'react';
 
-function StudentDashboard({ students, loading, onDelete, onRefresh, onNavigateRegister }) {
+function StudentDashboard({ students, loading, onDelete, onRefresh, onNavigateRegister, onEdit }) {
   const [search, setSearch] = useState('');
   const [confirmDelete, setConfirmDelete] = useState(null);
 
@@ -148,8 +148,15 @@ function StudentDashboard({ students, loading, onDelete, onRefresh, onNavigateRe
                     </td>
                     <td>
                       <button
-                        className={`btn btn-danger btn-sm`}
+                        className="btn btn-secondary btn-sm"
+                        onClick={() => onEdit(student)}
+                      >
+                        ✏️ Edit
+                      </button>
+                      <button
+                        className={`btn btn-danger btn-sm delete-btn`}
                         onClick={() => handleDelete(student)}
+                        style={{ marginLeft: '0.75rem' }}
                       >
                         {confirmDelete === student.id ? '⚠ Confirm?' : '🗑 Delete'}
                       </button>

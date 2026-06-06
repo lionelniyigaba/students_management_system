@@ -1,6 +1,6 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 
-function StudentForm({ onSubmit }) {
+function StudentForm({ onSubmit, initialData, onCancel }) {
   const [formData, setFormData] = useState({
     student_name: '',
     student_id: '',
@@ -23,6 +23,25 @@ function StudentForm({ onSubmit }) {
     setErrors(newErrors);
     return Object.keys(newErrors).length === 0;
   };
+
+  useEffect(() => {
+    if (initialData) {
+      setFormData({
+        student_name: initialData.student_name || '',
+        student_id: initialData.student_id || '',
+        student_class: initialData.student_class || '',
+        student_marks: initialData.student_marks?.toString() || '',
+      });
+      setErrors({});
+    } else {
+      setFormData({
+        student_name: '',
+        student_id: '',
+        student_class: '',
+        student_marks: '',
+      });
+    }
+  }, [initialData]);
 
   const handleChange = (e) => {
     const { name, value } = e.target;
@@ -58,8 +77,12 @@ function StudentForm({ onSubmit }) {
   return (
     <div className="animate-in">
       <div className="section-header">
-        <h2>📝 Student Registration</h2>
-        <p>Fill in all the fields below to register a new student into the system.</p>
+        <h2>{initialData ? '✏️ Edit Student' : '📝 Student Registration'}</h2>
+        <p>
+          {initialData
+            ? 'Update the student information below and save your changes.'
+            : 'Fill in all the fields below to register a new student into the system.'}
+        </p>
       </div>
 
       <div className="card form-container">
@@ -142,13 +165,18 @@ function StudentForm({ onSubmit }) {
             <button type="button" className="btn btn-secondary" onClick={handleReset}>
               🔄 Reset
             </button>
+            {initialData && (
+              <button type="button" className="btn btn-secondary" onClick={onCancel}>
+                ✕ Cancel
+              </button>
+            )}
             <button type="submit" className="btn btn-primary" disabled={submitting}>
               {submitting ? (
                 <>
-                  <span className="spinner"></span> Registering...
+                  <span className="spinner"></span> {initialData ? 'Updating...' : 'Registering...'}
                 </>
               ) : (
-                '✅ Register Student'
+                initialData ? '✅ Update Student' : '✅ Register Student'
               )}
             </button>
           </div>
